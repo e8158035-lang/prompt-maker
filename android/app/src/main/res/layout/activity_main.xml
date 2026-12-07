@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FFFFFF" android:layoutDirection="rtl">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="40dp" android:text="منشئ البرومبت"
+            android:textColor="#111111" android:textSize="32sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="اختار تطبيق APK أو XAPK، وهنطلّعلك برومبت كامل من تحليله الحقيقي."
+            android:textColor="#6B7280" android:textSize="15sp" android:lineSpacingExtra="4dp"/>
+
+        <LinearLayout android:id="@+id/fileCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="36dp" android:background="@drawable/bg_card" android:orientation="vertical"
+            android:padding="22dp" android:clickable="true" android:focusable="true">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ملف التطبيق" android:textColor="#9CA3AF" android:textSize="13sp"/>
+            <TextView android:id="@+id/fileName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="اضغط لاختيار ملف"
+                android:textColor="#111111" android:textSize="17sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/fileMeta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="APK / XAPK فقط" android:textColor="#9CA3AF" android:textSize="13sp"/>
+        </LinearLayout>
+        <TextView android:id="@+id/pickerLink" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:padding="6dp" android:text="أو استخدم مدير الملفات"
+            android:textColor="#6B7280" android:textSize="13sp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+
+        <LinearLayout android:id="@+id/statusBox" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone" android:layout_marginBottom="18dp">
+            <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true"/>
+            <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:textColor="#374151" android:textSize="14sp" android:lineSpacingExtra="3dp"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/startBtn" android:layout_width="match_parent" android:layout_height="58dp"
+            android:background="@drawable/bg_btn_off" android:text="إنشاء البرومبت" android:textColor="#FFFFFF"
+            android:textSize="17sp" android:textStyle="bold" android:stateListAnimator="@null" android:enabled="false"/>
+        <TextView android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:layout_marginBottom="20dp" android:gravity="center"
+            android:text="بيشتغل في الخلفية وبيتحفظ في التنزيلات.\nللتطبيقات اللي تملكها أو عندك إذن بتحليلها."
+            android:textColor="#9CA3AF" android:textSize="12sp" android:lineSpacingExtra="3dp"/>
+    </LinearLayout>
+</FrameLayout>

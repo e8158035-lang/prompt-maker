@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.tool.promptmaker'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.tool.promptmaker"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packagingOptions { resources { excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/INDEX.LIST'] } }
+}
+dependencies {
+    implementation 'com.android.tools.smali:smali-dexlib2:3.0.3'
+    implementation 'com.android.tools.smali:smali-baksmali:3.0.3'
+}
