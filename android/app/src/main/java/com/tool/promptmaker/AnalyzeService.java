@@ -36,12 +36,12 @@ public class AnalyzeService extends Service {
     @Override public IBinder onBind(Intent i) { return null; }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent == null || running) return START_NOT_STICKY;
-        running = true;
         createChannels();
         Notification n = build(CH_PROGRESS, "جاري تحليل التطبيق...", true, null).build();
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
         else startForeground(1, n);
+        if (intent == null || running) { if (!running) stopSelf(); return START_NOT_STICKY; }
+        running = true;
         final String path = intent.getStringExtra("path");
         final Uri uri = intent.getData();
         final String name = intent.getStringExtra("name") != null ? intent.getStringExtra("name") : "app";
@@ -70,7 +70,7 @@ public class AnalyzeService extends Service {
             String appName = Analyzer.run(input, name, "", new LinkedHashMap<>(), sink, tmp, true,
                     AnalyzeService::sampleColors, cap, this::status);
             status("حفظ في التنزيلات...");
-            String fileName = safeName(appName) + "-prompt.md";
+            String fileName = safeName(appName) + "-prompt.txt";
             Uri saved = saveToDownloads(fileName, cap.toString().getBytes(StandardCharsets.UTF_8));
             done(saved, fileName);
         } catch (Throwable t) {
